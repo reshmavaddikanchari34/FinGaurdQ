@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>FraudShield</span>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#upload" class="nav-link" data-page="upload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Upload</span>
+                </a>
+            </li>
+            <li class="nav-item logout-item">
+                <a href="/logout" class="nav-link logout-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Section -->
+<div id="home" class="page-content active">
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>Welcome to Dashboard</h1>
+            <p>Monitor your transactions and fraud detection in real-time</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card fraud-card">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Fraudulent</h3>
+                    <p class="stat-number">12</p>
+                    <p class="stat-label">Transactions</p>
+                </div>
+            </div>
+
+            <div class="stat-card safe-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Safe</h3>
+                    <p class="stat-number">1,248</p>
+                    <p class="stat-label">Transactions</p>
+                </div>
+            </div>
+
+            <div class="stat-card total-card">
+                <div class="stat-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Total</h3>
+                    <p class="stat-number">1,260</p>
+                    <p class="stat-label">Transactions</p>
+                </div>
+            </div>
+
+            <div class="stat-card accuracy-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Accuracy</h3>
+                    <p class="stat-number">99.2%</p>
+                    <p class="stat-label">Detection Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <!-- Chart 1 -->
+            <div class="chart-card">
+                <h3>Transaction Distribution</h3>
+                <div class="chart">
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar safe-bar" style="height: 85%;"></div>
+                            <label>Safe</label>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar fraud-bar" style="height: 15%;"></div>
+                            <label>Fraud</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 2 -->
+            <div class="chart-card">
+                <h3>Daily Transactions (Last 7 Days)</h3>
+                <div class="chart">
+                    <div class="line-chart">
+                        <svg viewBox="0 0 300 150" class="chart-svg">
+                            <polyline points="10,100 50,80 90,90 130,60 170,70 210,40 250,50 290,30" 
+                                      fill="none" stroke="url(#gradient)" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#00c6ff;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#0072ff;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="transaction-section">
+            <h3>Recent Transactions</h3>
+            <div class="transaction-table">
+                <div class="table-header">
+                    <div class="col col-1">UTR Number</div>
+                    <div class="col col-2">Amount</div>
+                    <div class="col col-3">Platform</div>
+                    <div class="col col-4">Status</div>
+                    <div class="col col-5">Time</div>
+                </div>
+
+                <div class="table-body">
+                    <div class="table-row">
+                        <div class="col col-1">#TXN001234</div>
+                        <div class="col col-2">₹5,000</div>
+                        <div class="col col-3">GPay</div>
+                        <div class="col col-4"><span class="badge safe">Safe</span></div>
+                        <div class="col col-5">10:30 AM</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col col-1">#TXN001235</div>
+                        <div class="col col-2">₹25,000</div>
+                        <div class="col col-3">PhonePe</div>
+                        <div class="col col-4"><span class="badge fraud">Fraud</span></div>
+                        <div class="col col-5">11:45 AM</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col col-1">#TXN001236</div>
+                        <div class="col col-2">₹12,500</div>
+                        <div class="col col-3">GPay</div>
+                        <div class="col col-4"><span class="badge safe">Safe</span></div>
+                        <div class="col col-5">2:15 PM</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col col-1">#TXN001237</div>
+                        <div class="col col-2">₹8,750</div>
+                        <div class="col col-3">PhonePe</div>
+                        <div class="col col-4"><span class="badge safe">Safe</span></div>
+                        <div class="col col-5">3:22 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Section -->
+<div id="upload" class="page-content">
+    <div class="upload-container">
+        <h1>Upload Transactions</h1>
+        <p>Bulk upload your transaction data for fraud detection analysis</p>
+
+        <div class="upload-box">
+            <div class="upload-content">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Drag and drop your CSV file here</h3>
+                <p>or click to select a file</p>
+                <input type="file" id="fileInput" accept=".csv" hidden>
+            </div>
+            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-folder-open"></i> Select File
+            </button>
+        </div>
+
+        <div id="uploadProgress" class="upload-progress" style="display: none;">
+            <h4>Processing...</h4>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+
+        <form action="/predict" method="post" id="form" class="fraud-check-form">
+            <h3>Check Single Transaction</h3>
+            
+            <div class="input-group">
+                <input type="text" name="utr" id="utr" required>
+                <label>UTR Number</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="platform" required>
+                <label>Platform (GPay / PhonePe)</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="amount" required>
+                <label>Amount</label>
+            </div>
+
+            <div class="input-group">
+                <input type="time" name="time" required>
+                <label>Time</label>
+            </div>
+
+            <div class="input-group">
+                <input type="date" name="date" required>
+                <label>Date</label>
+            </div>
+
+            <button type="submit" id="btn" class="check-btn">
+                <span>Check Fraud</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

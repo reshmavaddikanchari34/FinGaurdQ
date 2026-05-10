@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Result - FraudShield</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            padding-top: 70px !important;
+        }
+
+        .result-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            animation: slideUp 0.6s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-card h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .result-prediction {
+            font-size: 56px;
+            font-weight: bold;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            animation: pop 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            min-height: 120px;
+        }
+
+        .result-prediction.fraud {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ff6b6b;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .result-prediction.normal {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .result-prediction.suspicious {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .result-box {
+            text-align: left;
+            background: rgba(0, 198, 255, 0.08);
+            border: 1px solid rgba(0, 198, 255, 0.2);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #00c6ff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-label i {
+            font-size: 16px;
+        }
+
+        .result-value {
+            color: #ddd;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .probability-section {
+            background: rgba(0, 198, 255, 0.08);
+            border: 1px solid rgba(0, 198, 255, 0.2);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .probability-label {
+            color: #00c6ff;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 198, 255, 0.2);
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            border-radius: 10px;
+            animation: loadBar 1s ease;
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.4);
+        }
+
+        .probability-value {
+            margin-top: 12px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn-primary, .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 198, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 198, 255, 0.15);
+            color: #00c6ff;
+            border: 1px solid rgba(0, 198, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 198, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        @keyframes pop {
+            from { 
+                transform: scale(0.8); 
+                opacity: 0; 
+            }
+            to { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes loadBar {
+            from { width: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .result-card {
+                padding: 25px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .result-prediction {
+                font-size: 42px;
+                min-height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<!-- Simple Navbar for Result Page -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>FraudShield</span>
+        </div>
+        <a href="/home" style="color: #00c6ff; text-decoration: none; font-weight: 600;">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="result-container">
+    <div class="result-card">
+        <h1><i class="fas fa-search"></i> Detection Result</h1>
+
+        <!-- Prediction Result -->
+        <div class="result-prediction {% if result == 'Fraud' %}fraud{% elif result == 'Suspicious' %}suspicious{% else %}normal{% endif %}">
+            {% if result == 'Fraud' %}
+                <i class="fas fa-exclamation-triangle"></i>
+                {{ result }}
+            {% elif result == 'Suspicious' %}
+                <i class="fas fa-question-circle"></i>
+                {{ result }}
+            {% else %}
+                <i class="fas fa-check-circle"></i>
+                {{ result }}
+            {% endif %}
+        </div>
+
+        <!-- Transaction Details -->
+        <div class="result-box">
+            <div class="result-item">
+                <span class="result-label">
+                    <i class="fas fa-receipt"></i> UTR Number
+                </span>
+                <span class="result-value">{{ utr }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">
+                    <i class="fas fa-building"></i> Platform
+                </span>
+                <span class="result-value">{{ platform }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">
+                    <i class="fas fa-money-bill-wave"></i> Amount
+                </span>
+                <span class="result-value">₹{{ amount }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">
+                    <i class="fas fa-calendar"></i> Date
+                </span>
+                <span class="result-value">{{ date }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">
+                    <i class="fas fa-clock"></i> Time
+                </span>
+                <span class="result-value">{{ time }}</span>
+            </div>
+        </div>
+
+        <!-- Fraud Probability -->
+        <div class="probability-section">
+            <div class="probability-label">
+                <i class="fas fa-chart-pie"></i> Fraud Probability
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: {{ prob * 100 }}%"></div>
+            </div>
+            <div class="probability-value">
+                Confidence Score: <strong style="color: #00c6ff;">{{ prob * 100 }}%</strong>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="/home" class="btn-primary">
+                <i class="fas fa-chart-bar"></i> Dashboard
+            </a>
+            <a href="/home#upload" class="btn-secondary">
+                <i class="fas fa-plus-circle"></i> Check Another
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
